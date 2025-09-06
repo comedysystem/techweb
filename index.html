@@ -1,0 +1,280 @@
+<!--
+Attractive Dark Theme Blog — tech.web (single-file)
+How to update posts:
+1) Open this file in a text editor and edit the `posts` array near the top.
+2) Or open this file in a browser, use the Add Post form, then Export posts and paste the array back into the file.
+
+Contains: Hero, Featured posts, Search, Categories, Add-post form, Export / Copy buttons.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>tech.web — Smart Tech Guides</title>
+  <meta name="description" content="tech.web — Latest tech guides, reviews and how-tos. Fast, clean, and easy to update." />
+  <style>
+    :root{
+      --bg-1:#06071a; --bg-2:#071133; --card:#071229; --muted:#9aa4b2; --accent1:#7c3aed; --accent2:#06b6d4; --gold:#f59e0b;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,var(--bg-1),var(--bg-2)); color:#e6eef6; -webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:18px;box-shadow:0 6px 18px rgba(124,58,237,0.18)}
+    h1{margin:0;font-size:18px}
+    .tag{color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:10px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:inherit;cursor:pointer}
+    .primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;color:white}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:20px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:14px;box-shadow:0 8px 24px rgba(2,6,23,0.6)}
+    .hero h2{margin:0;font-size:28px;line-height:1.02}
+    .hero p{color:var(--muted);margin-top:10px}
+    .search{margin-top:16px;display:flex;gap:8px}
+    .search input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+
+    /* Featured */
+    .section{margin-top:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .card{background:var(--glass);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card h3{margin:0;font-size:16px}
+    .meta{font-size:12px;color:var(--muted);margin-top:6px}
+    .excerpt{margin-top:8px;color:#d6e6f8}
+
+    /* Sidebar */
+    .sidebar .card{margin-bottom:12px}
+    .categories{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .chip{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);font-size:13px;cursor:pointer}
+
+    /* Add post form */
+    form{display:grid;gap:8px}
+    input,textarea,select{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:inherit}
+    textarea{min-height:88px}
+
+    footer{margin-top:24px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* small screens */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .logo{width:48px;height:48px}
+    }
+
+    /* hover effects */
+    .card:hover{transform:translateY(-6px);transition:transform .25s ease}
+    .chip:hover{background:rgba(255,255,255,0.02)}
+
+    /* subtle accent underline */
+    .accent-underline{display:inline-block;padding-bottom:4px;border-bottom:3px solid rgba(124,58,237,0.16)}
+
+    /* post list style */
+    .post-list{display:grid;gap:10px}
+    .post-row{display:flex;flex-direction:column;padding:12px;border-radius:10px}
+    .post-row .title-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">T</div>
+        <div>
+          <h1>tech.web <span class="tag">— Smart Tech Guides</span></h1>
+          <div class="tag">Fast tutorials, honest reviews, and simple how-tos</div>
+        </div>
+      </div>
+      <nav>
+        <button class="btn" id="exportBtn">Export posts</button>
+        <button class="btn" id="copyBtn">Copy HTML</button>
+        <a class="btn primary" href="#add">Add Post</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Build skills. Save time. <span class="accent-underline">Upgrade your tech knowledge</span></h2>
+        <p>Short, actionable guides for developers and tech-curious readers — written in easy Hindi/English. Updated frequently.</p>
+
+        <div class="search">
+          <input id="searchInput" placeholder="Search posts by title or category..." />
+          <button class="btn" id="clearSearch">Clear</button>
+        </div>
+
+        <div class="section">
+          <h3 style="margin-bottom:8px">Featured</h3>
+          <div id="featured" class="grid"></div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h3>About tech.web</h3>
+          <div class="meta">Curated tech tips, guides and product picks. Ideal for beginners and busy learners.</div>
+        </div>
+
+        <div class="card">
+          <h3>Categories</h3>
+          <div id="categories" class="categories"></div>
+        </div>
+
+        <div class="card">
+          <h3>Follow</h3>
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <a class="btn" href="#" onclick="alert('Replace with your social link')" title="Twitter">Twitter</a>
+            <a class="btn" href="#" onclick="alert('Replace with your social link')" title="YouTube">YouTube</a>
+            <a class="btn" href="#" onclick="alert('Replace with your social link')" title="Instagram">Instagram</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h3>All Posts</h3>
+      <div id="postsList" class="post-list"></div>
+    </section>
+
+    <section id="add" class="section">
+      <h3>Add / Edit Posts</h3>
+      <div class="card">
+        <form id="postForm">
+          <input id="title" placeholder="Post title (eg: Best budget laptops 2025)" required />
+          <input id="date" placeholder="Date (YYYY-MM-DD)" required />
+          <input id="category" placeholder="Category (eg: Reviews, Guides)" required />
+          <textarea id="excerpt" placeholder="Short excerpt / summary" required></textarea>
+          <button class="btn primary" type="submit">Save Post</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h3>Export / Copy</h3>
+      <p class="meta">Click Export posts to copy the JavaScript posts array. Paste it back into this file (replace the existing array) to make changes permanent.</p>
+      <pre id="exportArea" style="white-space:pre-wrap;padding:10px;border-radius:8px;background:rgba(0,0,0,0.15);"></pre>
+    </section>
+
+    <footer>© tech.web · Built for fast updates · Made with attention to simplicity</footer>
+  </div>
+
+  <script>
+    // ======= EDIT THIS ARRAY TO ADD/CHANGE POSTS =======
+    // Each post: {id, title, date, excerpt, category, featured}
+    let posts = [
+      {id:1, title:"Best budget laptops 2025", date:"2025-09-02", excerpt:"Top budget laptops under ₹30,000 — pros, cons and where to buy.", category:"Reviews", featured:true},
+      {id:2, title:"Start freelancing with zero investment", date:"2025-08-28", excerpt:"Practical steps to begin freelancing using free tools.", category:"Guides", featured:true},
+      {id:3, title:"Fastest way to learn JavaScript", date:"2025-07-15", excerpt:"A 30-day plan to grasp modern JS and build small projects.", category:"Learning", featured:false}
+    ];
+    // ======= end editable array =======
+
+    // ---- helper ----
+    const featuredEl = document.getElementById('featured');
+    const postsListEl = document.getElementById('postsList');
+    const categoriesEl = document.getElementById('categories');
+
+    function render(){
+      // sort by date desc
+      posts.sort((a,b)=> b.date.localeCompare(a.date));
+
+      // featured
+      featuredEl.innerHTML = posts.filter(p=>p.featured).slice(0,6).map(p=>`
+        <div class="card">
+          <h3>${escapeHtml(p.title)}</h3>
+          <div class="meta">${p.date} • ${escapeHtml(p.category)}</div>
+          <div class="excerpt">${escapeHtml(p.excerpt)}</div>
+        </div>
+      `).join('');
+
+      // all posts
+      postsListEl.innerHTML = posts.map(p=>`
+        <div class="card post-row">
+          <div class="title-row">
+            <strong>${escapeHtml(p.title)}</strong>
+            <span class="meta">${p.date}</span>
+          </div>
+          <div class="meta">${escapeHtml(p.category)}</div>
+          <div class="excerpt">${escapeHtml(p.excerpt)}</div>
+        </div>
+      `).join('');
+
+      // categories
+      const cats = Array.from(new Set(posts.map(p=>p.category))).sort();
+      categoriesEl.innerHTML = cats.map(c=>`<div class="chip" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</div>`).join('');
+
+      // attach category click
+      document.querySelectorAll('[data-cat]').forEach(el=>el.addEventListener('click', ()=>filterByCategory(el.getAttribute('data-cat'))));
+    }
+
+    function escapeHtml(s){
+      return (s+'').replace(/[&<>"'`]/g, c=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;","`":"&#96;"})[c]);
+    }
+
+    render();
+
+    // search
+    document.getElementById('searchInput').addEventListener('input', e=>{
+      const q = e.target.value.trim().toLowerCase();
+      if(!q) return render();
+      const filtered = posts.filter(p=> (p.title+" "+p.excerpt+" "+p.category).toLowerCase().includes(q));
+      postsListEl.innerHTML = filtered.map(p=>`
+        <div class="card post-row">
+          <div class="title-row"><strong>${escapeHtml(p.title)}</strong><span class="meta">${p.date}</span></div>
+          <div class="meta">${escapeHtml(p.category)}</div>
+          <div class="excerpt">${escapeHtml(p.excerpt)}</div>
+        </div>
+      `).join('');
+    });
+    document.getElementById('clearSearch').addEventListener('click', ()=>{document.getElementById('searchInput').value=''; render();});
+
+    function filterByCategory(cat){
+      const filtered = posts.filter(p=>p.category===cat);
+      postsListEl.innerHTML = filtered.map(p=>`
+        <div class="card post-row">
+          <div class="title-row"><strong>${escapeHtml(p.title)}</strong><span class="meta">${p.date}</span></div>
+          <div class="meta">${escapeHtml(p.category)}</div>
+          <div class="excerpt">${escapeHtml(p.excerpt)}</div>
+        </div>
+      `).join('');
+    }
+
+    // form handling
+    document.getElementById('postForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const title = document.getElementById('title').value.trim();
+      const date = document.getElementById('date').value.trim();
+      const category = document.getElementById('category').value.trim() || 'General';
+      const excerpt = document.getElementById('excerpt').value.trim();
+      if(!title||!date||!excerpt) return alert('Fill title, date and excerpt');
+      const id = posts.length ? Math.max(...posts.map(p=>p.id))+1 : 1;
+      // ask if featured
+      const featured = confirm('Mark this post as featured? Click OK for Yes, Cancel for No.');
+      posts.push({id,title,date,excerpt,category,featured});
+      render();
+      document.getElementById('postForm').reset();
+      window.location.hash = '#posts';
+      alert('Post added locally — use Export posts to copy the array and paste into the file to save permanently.');
+    });
+
+    // export
+    document.getElementById('exportBtn').addEventListener('click', ()=>{
+      const exported = 'let posts = ' + JSON.stringify(posts, null, 2) + ';
+';
+      document.getElementById('exportArea').textContent = exported;
+      navigator.clipboard && navigator.clipboard.writeText(exported).then(()=>{alert('Posts copied to clipboard — paste into the top of this file to save permanently.');}, ()=>{});
+    });
+
+    // copy HTML
+    document.getElementById('copyBtn').addEventListener('click', ()=>{
+      navigator.clipboard && navigator.clipboard.writeText(document.documentElement.outerHTML).then(()=>{alert('Full HTML copied to clipboard. Paste into a file named index.html.');}, ()=>{alert('Copy failed — open the file and save manually.');});
+    });
+
+  </script>
+</body>
+</html>
